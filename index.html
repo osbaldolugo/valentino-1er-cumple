@@ -385,7 +385,33 @@
                 ¡No faltes, vaquero!
             </p>
 
-            <a href="https://wa.me/524272250178?text=%C2%A1Hola!%20Confirmo%20mi%20asistencia%20al%20primer%20cumplea%C3%B1os%20de%20Valentino%20el%20s%C3%A1bado%2013%20de%20marzo%20de%202027."
+            <div class="max-w-md mx-auto text-left mb-8 space-y-4">
+                <div>
+                    <label for="familia" class="block font-fredoka font-semibold text-denim mb-2">Nombre de la familia</label>
+                    <input id="familia" type="text" autocomplete="family-name" placeholder="Ej. Familia Lugo González"
+                           class="w-full rounded-2xl border-2 border-cielo bg-white/90 px-5 py-3.5 text-oscuro placeholder:text-oscuro/40 focus:outline-none focus:border-denim focus:ring-4 focus:ring-cielo/30">
+                </div>
+                <div>
+                    <label for="personas" class="block font-fredoka font-semibold text-denim mb-2">¿Cuántas personas asisten?</label>
+                    <select id="personas"
+                            class="w-full rounded-2xl border-2 border-cielo bg-white/90 px-5 py-3.5 text-oscuro focus:outline-none focus:border-denim focus:ring-4 focus:ring-cielo/30">
+                        <option value="">Selecciona el número de personas</option>
+                        <option value="1">1 persona</option>
+                        <option value="2">2 personas</option>
+                        <option value="3">3 personas</option>
+                        <option value="4">4 personas</option>
+                        <option value="5">5 personas</option>
+                        <option value="6">6 personas</option>
+                        <option value="7">7 personas</option>
+                        <option value="8">8 personas</option>
+                        <option value="9">9 personas</option>
+                        <option value="10">10 personas</option>
+                    </select>
+                </div>
+                <p id="rsvpError" class="hidden text-rojo font-semibold text-sm text-center">Escribe el nombre de tu familia y el número de personas para confirmar.</p>
+            </div>
+
+            <a id="btnConfirmar" href="https://wa.me/524272250178?text=%C2%A1Hola!%20Confirmo%20mi%20asistencia%20al%20primer%20cumplea%C3%B1os%20de%20Valentino%20el%20s%C3%A1bado%2013%20de%20marzo%20de%202027."
                target="_blank" rel="noopener noreferrer"
                class="inline-flex items-center justify-center gap-3 bg-[#25D366] text-white px-8 py-4 rounded-full font-bold tracking-wider hover:bg-[#128C7E] transition-all hover:-translate-y-1 shadow-lg shadow-[#25D366]/30">
                 <i class="fab fa-whatsapp text-2xl"></i>
@@ -512,6 +538,36 @@
         const x = setInterval(() => {
             if (!updateCountdown()) clearInterval(x);
         }, 1000);
+
+        // -------------------------
+        // CONFIRMACIÓN POR WHATSAPP
+        // -------------------------
+        const familiaInput = document.getElementById('familia');
+        const personasSelect = document.getElementById('personas');
+        const btnConfirmar = document.getElementById('btnConfirmar');
+        const rsvpError = document.getElementById('rsvpError');
+
+        const actualizarMensaje = () => {
+            const familia = familiaInput.value.trim().replace(/^familia\s+/i, '');
+            const personas = personasSelect.value;
+            if (!familia || !personas) return false;
+            const sustantivo = personas === '1' ? 'persona' : 'personas';
+            const mensaje = `¡Hola! La familia ${familia} confirma su asistencia al primer cumpleaños de Valentino el sábado 13 de marzo de 2027, con ${personas} ${sustantivo}. ¡Ahí nos vemos, vaquero!`;
+            btnConfirmar.href = `https://wa.me/524272250178?text=${encodeURIComponent(mensaje)}`;
+            rsvpError.classList.add('hidden');
+            return true;
+        };
+
+        familiaInput.addEventListener('input', actualizarMensaje);
+        personasSelect.addEventListener('change', actualizarMensaje);
+
+        btnConfirmar.addEventListener('click', (e) => {
+            if (!actualizarMensaje()) {
+                e.preventDefault();
+                rsvpError.classList.remove('hidden');
+                (familiaInput.value.trim() ? personasSelect : familiaInput).focus();
+            }
+        });
     </script>
 </body>
 </html>
