@@ -3,13 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mis 15 Años - Alejandra</title>
+    <title>Mi Primer Año - Valentino</title>
+    <meta name="description" content="Invitación al primer cumpleaños de Valentino. Sábado 13 de marzo de 2027, 3:00 p.m., Salón de fiestas Las Palmas. Temática Toy Story, código de vestimenta vaquera.">
+    <meta property="og:title" content="Mi Primer Año - Valentino">
+    <meta property="og:description" content="Sábado 13 de marzo de 2027, 3:00 p.m. Salón de fiestas Las Palmas. ¡Prepárate, vaquero!">
+    <meta property="og:image" content="assets/img/woody-jessie.jpg">
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <!-- Playfair Display para títulos, Montserrat para lectura, Great Vibes para el nombre principal -->
-    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&family=Rye&display=swap" rel="stylesheet">
 
     <!-- FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -24,15 +27,20 @@
             theme: {
                 extend: {
                     colors: {
-                        crema: '#FDFCF8',
-                        olivo: '#556B2F',
-                        oro: '#D4AF37',
+                        cielo: '#3FA9DC',
+                        cieloclaro: '#BDE7FA',
+                        nube: '#FFFDF5',
+                        denim: '#2456A6',
+                        vaquero: '#7A4A21',
+                        cuero: '#A9743F',
+                        rojo: '#D64541',
+                        amarillo: '#F7C948',
                         oscuro: '#333333'
                     },
                     fontFamily: {
-                        playfair: ['"Playfair Display"', 'serif'],
+                        fredoka: ['"Fredoka"', 'sans-serif'],
                         montserrat: ['"Montserrat"', 'sans-serif'],
-                        script: ['"Great Vibes"', 'cursive']
+                        rye: ['"Rye"', 'serif']
                     }
                 }
             }
@@ -40,74 +48,125 @@
     </script>
 
     <style>
-        /* Custom Scrollbar */
         ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: #FDFCF8; }
-        ::-webkit-scrollbar-thumb { background: #D4AF37; border-radius: 4px; }
-        
+        ::-webkit-scrollbar-track { background: #BDE7FA; }
+        ::-webkit-scrollbar-thumb { background: #2456A6; border-radius: 4px; }
+
         body {
-            background-color: #FDFCF8;
+            background-color: #FFFDF5;
             color: #333333;
             overflow-x: hidden;
         }
 
-        /* El hero-bg tradicional falla en iOS debido a background-attachment: fixed. 
-           Usaremos un truco con un div absoluto o fixed dentro del header en lugar de esto. */
+        /* Cielo con nubes tipo cuarto de Andy */
+        .sky {
+            background: linear-gradient(180deg, #2E9BD8 0%, #63C2EE 55%, #BDE7FA 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .cloud {
+            position: absolute;
+            background: #ffffff;
+            border-radius: 999px;
+            opacity: .95;
+            animation: drift linear infinite;
+            pointer-events: none;
+        }
+        .cloud::before, .cloud::after {
+            content: '';
+            position: absolute;
+            background: #ffffff;
+            border-radius: 50%;
+        }
+        .cloud::before { width: 55%; height: 160%; left: 14%; top: -85%; }
+        .cloud::after  { width: 38%; height: 115%; right: 12%; top: -55%; }
+        @keyframes drift {
+            from { transform: translateX(-18vw); }
+            to   { transform: translateX(118vw); }
+        }
+
+        /* Estampado de vaca (chaleco de Woody) */
+        .cowprint {
+            background-color: #FFFDF5;
+            background-image:
+                radial-gradient(ellipse 90px 55px at 12% 30%, #333 98%, transparent),
+                radial-gradient(ellipse 70px 90px at 38% 78%, #333 98%, transparent),
+                radial-gradient(ellipse 110px 60px at 63% 22%, #333 98%, transparent),
+                radial-gradient(ellipse 65px 80px at 86% 70%, #333 98%, transparent),
+                radial-gradient(ellipse 55px 45px at 52% 48%, #333 98%, transparent);
+            background-size: 420px 180px;
+        }
+
+        /* Camisa a cuadros amarilla de Woody */
+        .plaid {
+            background-color: #F7C948;
+            background-image:
+                repeating-linear-gradient(0deg, rgba(214,69,65,.55) 0 3px, transparent 3px 34px),
+                repeating-linear-gradient(90deg, rgba(214,69,65,.55) 0 3px, transparent 3px 34px);
+        }
 
         .glass-card {
-            background: rgba(253, 252, 248, 0.85);
+            background: rgba(255, 253, 245, 0.92);
             backdrop-filter: blur(10px);
-            border: 1px solid rgba(212, 175, 55, 0.3);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            border: 2px solid rgba(36, 86, 166, 0.18);
+            box-shadow: 0 12px 32px rgba(36, 86, 166, 0.14);
         }
 
-        .btn-gold {
-            background: linear-gradient(135deg, #D4AF37 0%, #AA8A29 100%);
+        .btn-denim {
+            background: linear-gradient(135deg, #2E6BD8 0%, #2456A6 100%);
             color: #fff;
-            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+            box-shadow: 0 5px 18px rgba(36, 86, 166, 0.4);
             transition: all 0.3s ease;
         }
-        .btn-gold:hover {
+        .btn-denim:hover {
             transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.6);
+            box-shadow: 0 8px 22px rgba(36, 86, 166, 0.55);
         }
 
-        .btn-olive {
-            background-color: #556B2F;
-            color: #FDFCF8;
+        .btn-rojo {
+            background: linear-gradient(135deg, #E4574F 0%, #C23B36 100%);
+            color: #fff;
             transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(85, 107, 47, 0.3);
-            border: 1px solid #556B2F;
+            box-shadow: 0 5px 18px rgba(214, 69, 65, 0.4);
         }
-        .btn-olive:hover {
-            background-color: #FDFCF8;
-            color: #556B2F;
+        .btn-rojo:hover {
             transform: translateY(-2px);
+            box-shadow: 0 8px 22px rgba(214, 69, 65, 0.55);
         }
 
-        .floating-music {
-            animation: pulse-ring 2s infinite;
-        }
-
+        .floating-music { animation: pulse-ring 2s infinite; }
         @keyframes pulse-ring {
-            0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.7); }
-            70% { box-shadow: 0 0 0 15px rgba(212, 175, 55, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); }
+            0% { box-shadow: 0 0 0 0 rgba(247, 201, 72, 0.8); }
+            70% { box-shadow: 0 0 0 15px rgba(247, 201, 72, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(247, 201, 72, 0); }
         }
 
-        /* Countdown numbers styling */
         .countdown-number {
-            background: linear-gradient(135deg, #556B2F 0%, #3a4a1f 100%);
+            background: linear-gradient(135deg, #2456A6 0%, #D64541 100%);
             background-clip: text;
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
-        /* Pantalla de Bienvenida (Sobre digital / Portada) */
+        /* Placa de sheriff */
+        .badge {
+            background: radial-gradient(circle at 35% 30%, #FFE9A8, #F7C948 55%, #D9A62E);
+            clip-path: polygon(50% 0%, 61% 12%, 76% 6%, 79% 22%, 94% 24%, 90% 39%, 100% 50%, 90% 61%, 94% 76%, 79% 78%, 76% 94%, 61% 88%, 50% 100%, 39% 88%, 24% 94%, 21% 78%, 6% 76%, 10% 61%, 0% 50%, 10% 39%, 6% 24%, 21% 22%, 24% 6%, 39% 12%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            filter: drop-shadow(0 8px 14px rgba(122, 74, 33, 0.45));
+        }
+
+        .bob { animation: bob 3s ease-in-out infinite; }
+        @keyframes bob {
+            0%, 100% { transform: translateY(0) rotate(-2deg); }
+            50% { transform: translateY(-10px) rotate(2deg); }
+        }
+
         #welcomeScreen {
             position: fixed;
             inset: 0;
-            background-color: #FDFCF8;
             z-index: 9999;
             display: flex;
             flex-direction: column;
@@ -115,105 +174,119 @@
             justify-content: center;
             transition: opacity 1s ease, visibility 1s ease;
         }
-        
         .welcome-hidden {
             opacity: 0;
             visibility: hidden;
             pointer-events: none;
         }
-
-        /* Evitar scroll antes de abrir */
-        .no-scroll {
-            overflow: hidden !important;
-        }
+        .no-scroll { overflow: hidden !important; }
     </style>
 </head>
-<body class="font-montserrat antialiased selection:bg-olivo selection:text-crema no-scroll">
+<body class="font-montserrat antialiased selection:bg-denim selection:text-nube no-scroll">
 
     <!-- Pantalla de Bienvenida para Desbloquear Audio -->
-    <div id="welcomeScreen">
-        <div class="flex flex-col items-center justify-center w-full px-6 max-w-md mx-auto h-[100dvh]" data-aos="zoom-in" data-aos-duration="1500">
-            <p class="font-playfair tracking-[0.2em] md:tracking-[0.3em] uppercase text-xs md:text-sm mb-3 text-oro font-semibold">Mis 15 Años</p>
-            <h1 class="font-script text-6xl sm:text-7xl md:text-8xl mb-6 text-olivo font-normal leading-none shrink-0">Alejandra</h1>
-            <p class="font-montserrat text-oscuro/80 text-sm md:text-base mb-8 max-w-[280px] sm:max-w-sm mx-auto leading-relaxed">
-                "Hay momentos en la vida que son especiales por sí solos. Compartirlos con las personas que quieres los hace inolvidables."
+    <div id="welcomeScreen" class="sky">
+        <div class="cloud" style="width:130px;height:38px;top:12%;animation-duration:46s;"></div>
+        <div class="cloud" style="width:90px;height:28px;top:26%;animation-duration:34s;animation-delay:-14s;"></div>
+        <div class="cloud" style="width:160px;height:44px;top:74%;animation-duration:56s;animation-delay:-28s;"></div>
+        <div class="cloud" style="width:80px;height:24px;top:86%;animation-duration:30s;animation-delay:-8s;"></div>
+
+        <img src="assets/img/jessie.webp" alt="Jessie" class="absolute bottom-10 left-1 sm:left-8 h-44 sm:h-72 md:h-96 z-0 pointer-events-none drop-shadow-2xl">
+        <img src="assets/img/woody-saltando.webp" alt="Woody" class="absolute bottom-10 right-1 sm:right-8 h-44 sm:h-72 md:h-96 z-0 pointer-events-none drop-shadow-2xl">
+
+        <div class="relative z-10 flex flex-col items-center justify-center w-full px-6 max-w-md mx-auto h-[100dvh] text-center" data-aos="zoom-in" data-aos-duration="1500">
+            <div class="badge w-24 h-24 md:w-28 md:h-28 mb-5 bob">
+                <span class="font-fredoka font-bold text-4xl md:text-5xl text-vaquero">1</span>
+            </div>
+            <p class="font-fredoka tracking-[0.25em] uppercase text-xs md:text-sm mb-3 text-white font-semibold drop-shadow">Mi Primer Año</p>
+            <h1 class="font-rye text-6xl sm:text-7xl md:text-8xl mb-6 text-white leading-none shrink-0" style="text-shadow: 3px 4px 0 rgba(122,74,33,.55);">Valentino</h1>
+            <p class="font-montserrat text-white/95 text-sm md:text-base mb-8 max-w-[300px] sm:max-w-sm mx-auto leading-relaxed drop-shadow">
+                ¡Prepárate, vaquero! Hay una fiesta en el pueblo y tú estás invitado.
             </p>
             <div class="w-full flex justify-center items-center mt-2 shrink-0">
-                <button id="btnOpen" class="flex items-center justify-center gap-3 px-8 md:px-12 btn-olive py-4 rounded-full font-semibold tracking-widest uppercase text-xs md:text-sm shadow-xl active:scale-95 transition-transform duration-300">
-                    <i class="fas fa-envelope-open text-lg"></i> Abrir Invitación
+                <button id="btnOpen" class="flex items-center justify-center gap-3 px-8 md:px-12 btn-rojo py-4 rounded-full font-semibold tracking-widest uppercase text-xs md:text-sm shadow-xl active:scale-95 transition-transform duration-300">
+                    <i class="fas fa-hat-cowboy text-lg"></i> Abrir Invitación
                 </button>
             </div>
         </div>
+        <div class="cowprint absolute bottom-0 left-0 right-0 h-10"></div>
     </div>
 
-    <!-- Audio Element (Intentando autoplay) -->
-    <!-- Nota: Los navegadores modernos bloquean el autoplay de audio con sonido si no hay interacción previa del usuario. -->
+    <!-- Audio: tema vaquero original, arranca al abrir la invitación -->
     <audio id="bgMusic" loop preload="auto">
         <source src="assets/sound/sound.mp3" type="audio/mpeg">
     </audio>
 
     <!-- Floating Music Button -->
-    <button id="musicToggle" class="fixed bottom-6 right-6 z-50 w-14 h-14 bg-oro text-white rounded-full flex items-center justify-center text-xl shadow-2xl floating-music transition-transform hover:scale-110 focus:outline-none pulse-ring">
+    <button id="musicToggle" aria-label="Reproducir o pausar la música" class="fixed bottom-6 right-6 z-50 w-14 h-14 bg-amarillo text-vaquero rounded-full flex items-center justify-center text-xl shadow-2xl floating-music transition-transform hover:scale-110 focus:outline-none">
         <i id="musicIcon" class="fas fa-play pl-1"></i>
     </button>
 
     <!-- Hero Section -->
-    <header class="relative w-full h-[100dvh] min-h-[500px] flex flex-col items-center justify-center text-center text-crema px-6 overflow-hidden">
-        <!-- iOS Fix para imagen de fondo (bypass de background-attachment: fixed) -->
-        <div class="absolute inset-0 w-full h-full -z-20 pointer-events-none">
-            <!-- Utilizamos fixed sobre la imagen directamente para simular el parallax sin romper Webkit iOS -->
-            <img src="assets/img/15.png" alt="Alejandra 15" class="w-full h-full object-cover object-center sm:fixed sm:inset-0">
-        </div>
-        
-        <!-- Gradientes para asegurar lectura del texto -->
-        <div class="absolute inset-0 bg-gradient-to-t from-olivo/60 via-black/20 to-black/50 -z-10 pointer-events-none"></div>
-        <div class="absolute inset-0 bg-gradient-to-t from-crema via-transparent to-transparent opacity-90 -z-10 pointer-events-none"></div>
-        
+    <header class="sky relative w-full h-[100dvh] min-h-[560px] flex flex-col items-center justify-center text-center text-white px-6">
+        <div class="cloud" style="width:150px;height:42px;top:10%;animation-duration:50s;"></div>
+        <div class="cloud" style="width:95px;height:28px;top:22%;animation-duration:36s;animation-delay:-18s;"></div>
+        <div class="cloud" style="width:120px;height:34px;top:64%;animation-duration:44s;animation-delay:-10s;"></div>
+        <div class="cloud" style="width:80px;height:24px;top:80%;animation-duration:30s;animation-delay:-22s;"></div>
+
+        <img src="assets/img/jessie.webp" alt="Jessie" loading="lazy"
+             class="absolute bottom-10 left-1 sm:left-10 h-52 sm:h-80 md:h-[28rem] z-10 pointer-events-none drop-shadow-2xl">
+        <img src="assets/img/woody.webp" alt="Woody" loading="lazy"
+             class="absolute bottom-10 right-1 sm:right-10 h-52 sm:h-80 md:h-[28rem] z-10 pointer-events-none drop-shadow-2xl">
+
         <div class="relative z-10 flex flex-col items-center mt-auto mb-auto" data-aos="zoom-in" data-aos-duration="1500">
-            <p class="font-playfair tracking-[0.3em] uppercase text-xs md:text-base mb-6 text-oro font-semibold drop-shadow-md">Mis 15 Años</p>
-            <h1 class="font-script text-7xl md:text-9xl mb-4 font-normal tracking-wide drop-shadow-lg">Alejandra</h1>
-            <div class="w-24 h-[1px] bg-oro my-6"></div>
-            <p class="font-montserrat tracking-[0.2em] font-light text-base md:text-xl uppercase drop-shadow-md">09 de Mayo de 2026</p>
+            <div class="badge w-20 h-20 md:w-24 md:h-24 mb-5 bob">
+                <span class="font-fredoka font-bold text-4xl md:text-5xl text-vaquero">1</span>
+            </div>
+            <p class="font-fredoka tracking-[0.3em] uppercase text-xs md:text-base mb-4 font-semibold drop-shadow-md">Mi Primer Año</p>
+            <h1 class="font-rye text-6xl sm:text-7xl md:text-9xl mb-4 leading-none" style="text-shadow: 4px 5px 0 rgba(122,74,33,.55);">Valentino</h1>
+            <div class="plaid w-40 h-3 rounded-full my-6 shadow"></div>
+            <p class="font-fredoka tracking-[0.15em] font-medium text-base md:text-2xl uppercase drop-shadow-md">Sábado 13 de Marzo de 2027</p>
+            <p class="font-montserrat tracking-[0.2em] font-light text-sm md:text-lg uppercase drop-shadow-md mt-2">3:00 p.m.</p>
         </div>
-        
-        <div class="absolute bottom-10 z-10 animate-bounce">
-            <i class="fas fa-chevron-down text-oro text-2xl opacity-70"></i>
+
+        <div class="absolute bottom-16 z-10 animate-bounce">
+            <i class="fas fa-chevron-down text-white text-2xl opacity-90 drop-shadow"></i>
         </div>
+        <div class="cowprint absolute bottom-0 left-0 right-0 h-10"></div>
     </header>
 
     <!-- Narrative Section -->
     <section class="py-24 px-6 md:px-20 text-center max-w-4xl mx-auto" data-aos="fade-up">
-        <i class="fas fa-leaf text-olivo text-3xl mb-8 opacity-80"></i>
-        <p class="font-playfair italic text-2xl md:text-3xl text-oscuro leading-relaxed font-light">
-            "Hace 15 años nació una hermosa niña... <br class="hidden md:block">
-            Uno de estos momentos ha llegado."
+        <i class="fas fa-star text-amarillo text-4xl mb-8 drop-shadow"></i>
+        <p class="font-fredoka text-2xl md:text-3xl text-oscuro leading-relaxed font-medium">
+            Hace un año llegó un pequeño vaquero <br class="hidden md:block">
+            a alegrar nuestras vidas… <br class="hidden md:block">
+            <span class="text-rojo">¡y es hora de celebrarlo!</span>
         </p>
+        <p class="font-montserrat text-oscuro/70 mt-6 max-w-2xl mx-auto leading-relaxed">
+            Ponte tu sombrero, afina tus botas y acompáñanos en esta gran aventura.
+            ¡Al infinito y más allá!
+        </p>
+        <img src="assets/img/tiro-al-blanco.webp" alt="Tiro al Blanco" loading="lazy"
+             class="w-56 md:w-72 mx-auto mt-12 drop-shadow-xl" data-aos="zoom-in">
     </section>
 
     <!-- Countdown Section -->
-    <section class="py-16 bg-olivo/5 relative" data-aos="fade-up">
+    <section class="py-16 bg-cieloclaro/50 relative" data-aos="fade-up">
         <div class="max-w-4xl mx-auto px-6">
-            <h2 class="font-playfair text-3xl md:text-4xl text-center text-olivo mb-12">Faltan</h2>
-            
+            <h2 class="font-rye text-3xl md:text-4xl text-center text-denim mb-12">Faltan</h2>
+
             <div class="flex flex-wrap justify-center gap-4 md:gap-8">
-                <!-- Days -->
                 <div class="flex flex-col items-center justify-center glass-card w-20 h-24 md:w-32 md:h-32 rounded-2xl">
-                    <span id="days" class="font-playfair font-bold text-3xl md:text-5xl countdown-number">00</span>
+                    <span id="days" class="font-fredoka font-bold text-3xl md:text-5xl countdown-number">00</span>
                     <span class="text-xs md:text-sm font-medium tracking-widest uppercase text-oscuro/60 mt-2">Días</span>
                 </div>
-                <!-- Hours -->
                 <div class="flex flex-col items-center justify-center glass-card w-20 h-24 md:w-32 md:h-32 rounded-2xl">
-                    <span id="hours" class="font-playfair font-bold text-3xl md:text-5xl countdown-number">00</span>
+                    <span id="hours" class="font-fredoka font-bold text-3xl md:text-5xl countdown-number">00</span>
                     <span class="text-xs md:text-sm font-medium tracking-widest uppercase text-oscuro/60 mt-2">Hrs</span>
                 </div>
-                <!-- Minutes -->
                 <div class="flex flex-col items-center justify-center glass-card w-20 h-24 md:w-32 md:h-32 rounded-2xl">
-                    <span id="minutes" class="font-playfair font-bold text-3xl md:text-5xl countdown-number">00</span>
+                    <span id="minutes" class="font-fredoka font-bold text-3xl md:text-5xl countdown-number">00</span>
                     <span class="text-xs md:text-sm font-medium tracking-widest uppercase text-oscuro/60 mt-2">Min</span>
                 </div>
-                <!-- Seconds -->
                 <div class="flex flex-col items-center justify-center glass-card w-20 h-24 md:w-32 md:h-32 rounded-2xl">
-                    <span id="seconds" class="font-playfair font-bold text-3xl md:text-5xl countdown-number">00</span>
+                    <span id="seconds" class="font-fredoka font-bold text-3xl md:text-5xl countdown-number">00</span>
                     <span class="text-xs md:text-sm font-medium tracking-widest uppercase text-oscuro/60 mt-2">Seg</span>
                 </div>
             </div>
@@ -221,114 +294,88 @@
     </section>
 
     <!-- Family Section -->
-    <section class="py-24 px-6 max-w-5xl mx-auto" data-aos="fade-up">
-        <div class="text-center mb-16">
-            <i class="fas fa-hands-holding-circle text-olivo text-4xl mb-6 opacity-80"></i>
-            <h2 class="font-playfair text-3xl md:text-4xl text-olivo mb-4">Con la bendición de Dios y mis padres</h2>
-            <div class="w-16 h-[1px] bg-oro mx-auto"></div>
+    <section class="py-24 px-6 max-w-4xl mx-auto" data-aos="fade-up">
+        <div class="text-center mb-14">
+            <i class="fas fa-heart text-rojo text-4xl mb-6"></i>
+            <h2 class="font-rye text-3xl md:text-4xl text-denim mb-4">Con mucho amor, mis papás</h2>
+            <div class="plaid w-24 h-2 rounded-full mx-auto"></div>
         </div>
 
-        <div class="grid md:grid-cols-2 gap-12 text-center">
-            <!-- Padres -->
-            <div class="glass-card p-10 rounded-3xl" data-aos="fade-up" data-aos-delay="100">
-                <h3 class="font-montserrat tracking-[0.2em] text-sm uppercase text-oro mb-6 font-semibold">Mis Padres</h3>
-                <p class="font-playfair text-2xl text-oscuro mb-2">Alejandro Cruz</p>
-                <p class="font-playfair text-2xl text-oscuro">María del Carmen</p>
-            </div>
-            
-            <!-- Padrinos -->
-            <div class="glass-card p-10 rounded-3xl" data-aos="fade-up" data-aos-delay="200">
-                <h3 class="font-montserrat tracking-[0.2em] text-sm uppercase text-oro mb-6 font-semibold">Mis Padrinos</h3>
-                <p class="font-playfair text-2xl text-oscuro mb-2">Omar Jaime</p>
-                <p class="font-playfair text-2xl text-oscuro">Verónica Torres</p>
-            </div>
+        <img src="assets/img/woody-jessie.jpg" alt="Woody y Jessie" loading="lazy"
+             class="w-full max-w-sm mx-auto rounded-3xl shadow-2xl border-4 border-white mb-12" data-aos="zoom-in">
+
+        <div class="glass-card p-10 md:p-14 rounded-3xl text-center" data-aos="fade-up" data-aos-delay="100">
+            <h3 class="font-montserrat tracking-[0.2em] text-sm uppercase text-rojo mb-6 font-semibold">Te invitan</h3>
+            <p class="font-fredoka font-semibold text-2xl md:text-3xl text-oscuro mb-2">Valentina López Jasso</p>
+            <p class="font-fredoka text-xl text-cuero my-3">&amp;</p>
+            <p class="font-fredoka font-semibold text-2xl md:text-3xl text-oscuro">Diego Torres Cruz</p>
         </div>
     </section>
 
     <!-- Logistics Section -->
-    <section class="py-24 px-6 bg-olivo/5">
-        <div class="max-w-5xl mx-auto">
-            <div class="text-center mb-16" data-aos="fade-up">
-                <h2 class="font-playfair text-3xl md:text-4xl text-olivo mb-4">Dónde y Cuándo</h2>
-                <div class="w-16 h-[1px] bg-oro mx-auto"></div>
+    <section class="py-24 px-6 bg-cieloclaro/50">
+        <div class="max-w-3xl mx-auto">
+            <div class="text-center mb-14" data-aos="fade-up">
+                <h2 class="font-rye text-3xl md:text-4xl text-denim mb-4">Dónde y Cuándo</h2>
+                <div class="plaid w-24 h-2 rounded-full mx-auto"></div>
             </div>
 
-            <div class="grid md:grid-cols-2 gap-10">
-                <!-- Ceremonia -->
-                <div class="glass-card p-10 rounded-3xl text-center flex flex-col items-center justify-between shadow-xl" data-aos="fade-right">
-                    <div class="w-20 h-20 rounded-full bg-olivo flex items-center justify-center mb-6 shadow-md text-crema">
-                        <i class="fas fa-church text-3xl"></i>
-                    </div>
-                    <h3 class="font-playfair text-3xl text-oscuro mb-2">Ceremonia Religiosa</h3>
-                    <p class="font-montserrat font-bold text-oro tracking-wider mb-4 text-lg">1:00 p.m.</p>
-                    <p class="text-oscuro/80 mb-8 leading-relaxed">
-                        Parroquia de San José Obrero<br>
-                        San Juan del Río
-                    </p>
-                    <a href="https://www.google.com/maps/search/?api=1&query=Parroquia+de+San+José+Obrero+San+Juan+del+Río" target="_blank" class="w-full btn-olive py-4 rounded-xl flex items-center justify-center gap-2 font-semibold tracking-wider uppercase text-sm">
-                        <i class="fas fa-map-marker-alt text-lg"></i> Ver en Mapa
-                    </a>
+            <div class="glass-card p-10 md:p-14 rounded-3xl text-center flex flex-col items-center shadow-xl" data-aos="zoom-in">
+                <div class="w-20 h-20 rounded-full bg-rojo flex items-center justify-center mb-6 shadow-md text-white">
+                    <i class="fas fa-cake-candles text-3xl"></i>
                 </div>
-
-                <!-- Recepcion -->
-                <div class="glass-card p-10 rounded-3xl text-center flex flex-col items-center justify-between shadow-xl" data-aos="fade-left">
-                    <div class="w-20 h-20 rounded-full bg-olivo flex items-center justify-center mb-6 shadow-md text-crema">
-                        <i class="fas fa-glass-cheers text-3xl"></i>
-                    </div>
-                    <h3 class="font-playfair text-3xl text-oscuro mb-2">Recepción</h3>
-                    <p class="font-montserrat font-bold text-oro tracking-wider mb-4 text-lg">4:30 p.m.</p>
-                    <p class="text-oscuro/80 mb-8 leading-relaxed">
-                        PM Salón BIVIAD<br>
-                        San Juan del Río
-                    </p>
-                    <a href="https://www.google.com/maps/search/?api=1&query=PM+Salón+BIVIAD+San+Juan+del+Río" target="_blank" class="w-full btn-olive py-4 rounded-xl flex items-center justify-center gap-2 font-semibold tracking-wider uppercase text-sm">
-                        <i class="fas fa-map-marker-alt text-lg"></i> Ver en Mapa
-                    </a>
-                </div>
+                <h3 class="font-fredoka font-semibold text-3xl text-oscuro mb-2">La Fiesta</h3>
+                <p class="font-montserrat font-bold text-denim tracking-wider mb-1 text-lg">Sábado 13 de marzo de 2027</p>
+                <p class="font-montserrat font-bold text-rojo tracking-wider mb-5 text-lg">3:00 p.m.</p>
+                <p class="text-oscuro/80 mb-8 leading-relaxed">
+                    <strong>Salón de fiestas Las Palmas</strong><br>
+                    Del Cisco 159, La Deportiva<br>
+                    76838 El Cazadero, Qro.
+                </p>
+                <a href="https://share.google/5K1q7KXPObxWKb55u" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-10 btn-denim py-4 rounded-xl flex items-center justify-center gap-2 font-semibold tracking-wider uppercase text-sm">
+                    <i class="fas fa-map-marker-alt text-lg"></i> Ver en Mapa
+                </a>
             </div>
         </div>
     </section>
 
     <!-- Extra Info Section -->
     <section class="py-24 px-6 max-w-4xl mx-auto text-center" data-aos="fade-up">
-        <h2 class="font-playfair text-3xl md:text-4xl text-olivo mb-12">Detalles Importantes</h2>
-        
+        <h2 class="font-rye text-3xl md:text-4xl text-denim mb-12">Detalles Importantes</h2>
+
         <div class="grid md:grid-cols-3 gap-8">
-            <!-- Dresscode -->
-            <div class="flex flex-col items-center bg-white/50 p-6 rounded-2xl border border-oro/20">
-                <i class="fas fa-user-tie text-3xl text-olivo mb-4"></i>
+            <div class="flex flex-col items-center bg-white/70 p-6 rounded-2xl border-2 border-cielo/30">
+                <i class="fas fa-hat-cowboy text-3xl text-vaquero mb-4"></i>
                 <h4 class="font-montserrat font-bold uppercase tracking-wider text-sm mb-2 text-oscuro">Código de Vestimenta</h4>
-                <p class="text-oscuro/70">Formal</p>
+                <p class="text-oscuro/70">Vaquera</p>
             </div>
-            
-            <!-- Niños -->
-            <div class="flex flex-col items-center bg-white/50 p-6 rounded-2xl border border-oro/20">
-                <i class="fas fa-child text-3xl text-olivo mb-4"></i>
-                <h4 class="font-montserrat font-bold uppercase tracking-wider text-sm mb-2 text-oscuro">Niños</h4>
-                <p class="text-oscuro/70">Sí permitidos</p>
+
+            <div class="flex flex-col items-center bg-white/70 p-6 rounded-2xl border-2 border-cielo/30">
+                <i class="fas fa-rocket text-3xl text-denim mb-4"></i>
+                <h4 class="font-montserrat font-bold uppercase tracking-wider text-sm mb-2 text-oscuro">Temática</h4>
+                <p class="text-oscuro/70">Toy Story</p>
             </div>
-            
-            <!-- Regalo -->
-            <div class="flex flex-col items-center bg-white/50 p-6 rounded-2xl border border-oro/20">
-                <i class="fas fa-envelope-open-text text-3xl text-olivo mb-4"></i>
-                <h4 class="font-montserrat font-bold uppercase tracking-wider text-sm mb-2 text-oscuro">Lluvia de Sobres</h4>
-                <p class="text-oscuro/70 text-sm">El mejor regalo es tu presencia, pero si deseas tener un detalle conmigo, habrá un buzón en la recepción.</p>
+
+            <div class="flex flex-col items-center bg-white/70 p-6 rounded-2xl border-2 border-cielo/30">
+                <i class="fas fa-gift text-3xl text-rojo mb-4"></i>
+                <h4 class="font-montserrat font-bold uppercase tracking-wider text-sm mb-2 text-oscuro">Regalos</h4>
+                <p class="text-oscuro/70 text-sm">Tu presencia es el mejor regalo para Valentino.</p>
             </div>
         </div>
     </section>
 
     <!-- WhatsApp RSVP Section -->
     <section class="py-24 px-6 relative" data-aos="fade-up">
-        <div class="max-w-3xl mx-auto glass-card p-10 md:p-16 rounded-3xl text-center border-t-4 border-t-olivo">
-            <i class="fab fa-whatsapp text-5xl text-olivo mb-6"></i>
-            <h2 class="font-playfair text-3xl md:text-4xl text-oscuro mb-4">Confirmación de Asistencia</h2>
+        <div class="max-w-3xl mx-auto glass-card p-10 md:p-16 rounded-3xl text-center border-t-8 border-t-rojo">
+            <i class="fab fa-whatsapp text-5xl text-[#25D366] mb-6"></i>
+            <h2 class="font-rye text-3xl md:text-4xl text-oscuro mb-4">Confirmación de Asistencia</h2>
             <p class="font-montserrat text-oscuro/80 mb-8 max-w-lg mx-auto leading-relaxed">
-                Por favor, da clic en el botón de abajo para enviarme un mensaje por WhatsApp y poder confirmar tu valiosa asistencia.
+                Por favor, da clic en el botón de abajo para confirmar tu asistencia por WhatsApp.
+                ¡No faltes, vaquero!
             </p>
-            
-            <!-- Link a WhatsApp: Cambia el '1234567890' por el número real con código de país (ej. 521234567890) -->
-            <a href="https://wa.me/4274273717?text=¡Hola!%20Confirmo%20mi%20asistencia%20a%20los%20XV%20años%20de%20Alejandra." 
-               target="_blank" 
+
+            <a href="https://wa.me/524272250178?text=%C2%A1Hola!%20Confirmo%20mi%20asistencia%20al%20primer%20cumplea%C3%B1os%20de%20Valentino%20el%20s%C3%A1bado%2013%20de%20marzo%20de%202027."
+               target="_blank" rel="noopener noreferrer"
                class="inline-flex items-center justify-center gap-3 bg-[#25D366] text-white px-8 py-4 rounded-full font-bold tracking-wider hover:bg-[#128C7E] transition-all hover:-translate-y-1 shadow-lg shadow-[#25D366]/30">
                 <i class="fab fa-whatsapp text-2xl"></i>
                 CONFIRMAR ASISTENCIA
@@ -337,17 +384,19 @@
     </section>
 
     <!-- Footer -->
-    <footer class="bg-olivo text-crema py-16 text-center" data-aos="fade-up">
-        <h2 class="font-script text-6xl mb-4 font-normal">Alejandra</h2>
-        <div class="w-12 h-[1px] bg-oro/50 mx-auto my-6"></div>
-        <p class="font-montserrat tracking-[0.2em] font-light text-sm opacity-90 uppercase">¡Te espero para celebrar!</p>
+    <footer class="bg-denim text-white text-center" data-aos="fade-up">
+        <div class="cowprint h-10"></div>
+        <div class="py-14 px-6">
+            <h2 class="font-rye text-5xl md:text-6xl mb-4">Valentino</h2>
+            <div class="plaid w-24 h-2 rounded-full mx-auto my-6"></div>
+            <p class="font-montserrat tracking-[0.2em] font-light text-sm opacity-90 uppercase">¡Te esperamos para celebrar!</p>
+        </div>
     </footer>
 
     <!-- AOS Animation JS -->
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    
+
     <script>
-        // Inicializar AOS (Animaciones al hacer scroll)
         AOS.init({
             duration: 1200,
             once: true,
@@ -361,27 +410,24 @@
         const audio = document.getElementById('bgMusic');
         const toggleBtn = document.getElementById('musicToggle');
         const icon = document.getElementById('musicIcon');
-        
+
         let isPlaying = false;
         let fadeInterval;
 
-        audio.volume = 0; // Iniciar en 0 para el fade in
+        audio.volume = 0;
 
-        // Función central para reproducir
         const playMusic = () => {
-            if (isPlaying) return; // Si ya está sonando, no hacer nada
+            if (isPlaying) return;
 
             audio.play().then(() => {
                 isPlaying = true;
                 icon.classList.remove('fa-play', 'pl-1');
                 icon.classList.add('fa-pause');
-                toggleBtn.classList.add('pulse-ring');
-                
+
                 let vol = 0;
                 clearInterval(fadeInterval);
                 audio.volume = 0;
-                
-                // Fade-in de 0 a 0.5 (50% de volumen)
+
                 fadeInterval = setInterval(() => {
                     if (vol < 0.5) {
                         vol += 0.0166;
@@ -390,29 +436,21 @@
                         clearInterval(fadeInterval);
                     }
                 }, 50);
-                
-                // Remover listeners globales una vez que logró reproducirse
-                document.body.removeEventListener('click', playMusicAnywhere);
-                document.body.removeEventListener('touchstart', playMusicAnywhere);
-                
             }).catch(error => {
                 console.log("Autoplay bloqueado. Esperando interacción.");
             });
         };
 
-        // Función para pausar
         const pauseMusic = () => {
             if (!isPlaying) return;
             audio.pause();
             isPlaying = false;
             icon.classList.remove('fa-pause');
             icon.classList.add('fa-play', 'pl-1');
-            toggleBtn.classList.remove('pulse-ring');
         };
 
-        // Listener del botón flotante
         toggleBtn.addEventListener('click', (e) => {
-            e.stopPropagation(); // Evitar que dispare el listener del body
+            e.stopPropagation();
             if (isPlaying) {
                 pauseMusic();
             } else {
@@ -420,43 +458,31 @@
             }
         });
 
-        // Wrapper para el evento en cualquier parte del body
-        const playMusicAnywhere = () => {
-            if (!isPlaying) {
-                playMusic();
-            }
-        };
-
-        // Escuchar el botón de "Abrir Invitación" para desbloquear audio y mostrar página
         const welcomeScreen = document.getElementById('welcomeScreen');
         const btnOpen = document.getElementById('btnOpen');
-        
+
         btnOpen.addEventListener('click', () => {
-            // 1. Quitar el bloqueo de scroll
             document.body.classList.remove('no-scroll');
-            // 2. Desvanecer la pantalla de bienvenida
             welcomeScreen.classList.add('welcome-hidden');
-            // 3. Comenzar la música (con fade in de 50%)
             playMusic();
         });
 
         // -------------------------
         // LÓGICA DEL COUNTDOWN
         // -------------------------
-        // Fecha objetivo: 09 de Mayo de 2026 a las 00:00:00
-        const countDownDate = new Date("May 09, 2026 00:00:00").getTime();
+        // Sábado 13 de marzo de 2027, 3:00 p.m. hora del centro de México
+        const countDownDate = new Date("2027-03-13T15:00:00-06:00").getTime();
 
-        const x = setInterval(function() {
+        const updateCountdown = () => {
             const now = new Date().getTime();
             const distance = countDownDate - now;
 
             if (distance < 0) {
-                clearInterval(x);
                 document.getElementById("days").innerHTML = "00";
                 document.getElementById("hours").innerHTML = "00";
                 document.getElementById("minutes").innerHTML = "00";
                 document.getElementById("seconds").innerHTML = "00";
-                return;
+                return false;
             }
 
             const days = Math.floor(distance / (1000 * 60 * 60 * 24));
@@ -464,12 +490,16 @@
             const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
             const seconds = Math.floor((distance % (1000 * 60)) / 1000);
 
-            // Formatear a 2 dígitos
             document.getElementById("days").innerHTML = days.toString().padStart(2, '0');
             document.getElementById("hours").innerHTML = hours.toString().padStart(2, '0');
             document.getElementById("minutes").innerHTML = minutes.toString().padStart(2, '0');
             document.getElementById("seconds").innerHTML = seconds.toString().padStart(2, '0');
+            return true;
+        };
 
+        updateCountdown();
+        const x = setInterval(() => {
+            if (!updateCountdown()) clearInterval(x);
         }, 1000);
     </script>
 </body>
