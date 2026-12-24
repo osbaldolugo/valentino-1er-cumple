@@ -7,7 +7,7 @@ confirmación por WhatsApp).
 - Fecha: sábado 13 de marzo de 2027, 3:00 p.m.
 - Lugar: Salón de fiestas Las Palmas, Del Cisco 159, La Deportiva,
   76838 El Cazadero, Qro. (botón con el link de Maps compartido)
-- Invitan: Valentina López Jasso y Diego Torres Cruz
+- Invitan: Valentina Jasso y Diego Torres
 - Confirmación: WhatsApp 427 225 0178
 - Código de vestimenta: vaquera. Sin mesa de regalos.
 - Sonido: «Yo soy tu amigo fiel» en `assets/sound/sound.mp3`, del audio
